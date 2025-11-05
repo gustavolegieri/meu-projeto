@@ -179,3 +179,55 @@ export default function AppSidebar({ ...props }: React.ComponentProps<typeof Sid
     </Sidebar>
   )
 }
+import Link from "next/link"
+import { Pizza } from "lucide-react"
+import { IconDatabase, IconFolder, IconListDetails } from "@tabler/icons-react"
+
+
+const menuItems = [
+  {
+    name: "Produtos",
+    link: "/painel/produtos",
+    icon: IconDatabase,
+  },
+  {
+    name: "Categorias",
+    link: "/painel/categorias",
+    icon: IconFolder,
+  },
+  {
+    name: "Pedidos",
+    link: "/painel/pedidos",
+    icon: IconListDetails,
+  },
+]
+
+export function AppSidebar() {
+  return (
+    <Sidebar>
+      {/}
+      <SidebarHeader>
+        <Link href="/painel">
+          <Pizza className="size-5" />
+          <span>Delivery</span>
+        </Link>
+      </SidebarHeader>
+
+      {}
+      <SidebarContent>
+        <SidebarMenu>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.name}>
+              <SidebarMenuButton asChild>
+                <Link href={item.link}>
+                  <item.icon />  {
+                  <span>{item.name}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+    </Sidebar>
+  )
+}
